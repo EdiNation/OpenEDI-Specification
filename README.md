@@ -1,6 +1,6 @@
 # OpenEDI-Specification
 
-### Version 1.1.0   
+### Version 2.0.0   
 This document is licensed under [The Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
 
 ## Introduction   
@@ -103,9 +103,9 @@ All EDI items such as message, loop, segment, or composite/data element are repr
 ### EDI Message
 EDI messages represent the different types of B2B, Healthcare, or other business documents, such as purchase orders, medical claims, or price lists. They are composed of EDI Segments (units of data) and EDI Loops (blocks of EDI Segments) that are ordered and can be repeatable. Messages are defined as Schema objects with the following extension properties:
 
-- `x-edination-message-standard` The EDI standard, either X12 or EDIFACT. Required.
-- `x-edination-message-id` The message ID. Required.
-- `x-edination-message-version` The EDI edition and release. Only required if multiple messages with the same message ID are included in the same definition to avoid duplicates.
+- `x-openedi-message-standard` The EDI standard, either X12 or EDIFACT. Required.
+- `x-openedi-message-id` The message ID. Required.
+- `x-openedi-message-version` The EDI edition and release. Only required if multiple messages with the same message ID are included in the same definition to avoid duplicates.
 
 ![Example of EDI message definition for message 837P standard X12 and version 005010X222A1](https://support.edifabric.com/hc/article_attachments/360019345437/openapi-edi-message-id.png)  
 *Example of EDI message definition for message 837P standard X12 and version 005010X222A1*
@@ -113,7 +113,7 @@ EDI messages represent the different types of B2B, Healthcare, or other business
 ### EDI Loop (EDI Group)
 EDI Loops represent a block of EDI Segments which allows the whole block to repeat as a unit. All segments within a loop are ordered and must have distinct positions. Loops are defined as Schema objects with the following extension property:
 
-- `x-edination-loop-id` The loop ID. Required.
+- `x-openedi-loop-id` The loop ID. Required.
 
 ![Example of EDI loop](https://support.edifabric.com/hc/article_attachments/360019345477/openapi-edi-loop-id.png)  
 *Example of EDI loop 2100B*
@@ -121,7 +121,7 @@ EDI Loops represent a block of EDI Segments which allows the whole block to repe
 ### EDI Segment
 EDI Segments represent units of data known as data elements. Segments are defined as Schema objects with the following extension property:
 
-- `x-edination-segment-id` The segment ID. Required.
+- `x-openedi-segment-id` The segment ID. Required.
 
 ![Example of EDI segment](https://support.edifabric.com/hc/article_attachments/360019345497/openapi-edi-segment-id.png)  
 *Example of EDI segment PRV*
@@ -129,7 +129,7 @@ EDI Segments represent units of data known as data elements. Segments are define
 ### EDI Composite Data Element
 EDI Composite Data Elements are blocks of data elements that allow the whole block to repeat as a unit. Composite Data Elements are defined as Schema objects with the following extension property:
 
-- `x-edination-composite-id` The composite data element ID. Required.
+- `x-openedi-composite-id` The composite data element ID. Required.
 
 ![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/360019345517/openapi-edi-composite-id.png)  
 *Example of EDI composite data element C040*
@@ -137,7 +137,7 @@ EDI Composite Data Elements are blocks of data elements that allow the whole blo
 ### EDI Data Element
 EDI Data Elements are the actual units of data and can appear in a specific position in either a segment or a composite data element. Data elements can also be repeatable, with (X12) or without (EDIFACT) a repetition character. Data Elements are defined as primitive properties of a Schema object, with type `string` and the following extension property:
 
-- `x-edination-element-id` The data element ID. Required.
+- `x-openedi-element-id` The data element ID. Required.
 
 ![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/360019345637/openapi-edi-element-id.png)  
 *Example of EDI data element ReferenceIdentificationQualifier_01*
@@ -145,7 +145,7 @@ EDI Data Elements are the actual units of data and can appear in a specific posi
 ### EDI Syntax Rules
 EDI Syntax Rules define all intra-segment (intra-composite data element) dependencies, such as when the data element for the first line of address exists, then the data element for postcode must also exist. Syntax rules are defined on segment/composite data element level with the following extension property:
 
-- `x-edination-syntax` An array of items that represent all syntax rules in the segment/composite data element. Optional.
+- `x-openedi-syntax` An array of items that represent all syntax rules in the segment/composite data element. Optional.
 
 The format of each array item must be `{condition designator}{start position}[other positions]{end position}` where:
 1. `{start position}, {end position}` and all other positions in-between must be two-digit numeric values, 0 to 9 must be padded with a leading zero.
@@ -162,7 +162,7 @@ The format of each array item must be `{condition designator}{start position}[ot
 ### EDI Situational Rules
 EDI Situational Rules define intra-segment (composite data element) conditions, very much like the syntax rules; however, instead of checking for existence/non-existence, the situational rules check if a data element in a certain position exists or is of a certain value, then another data element needs to conform to be of another value(s). Situational rules are defined on segment/composite data element level with the following extension property:
 
-- `x-edination-situational` An array of items that represent all situational rules in the segment/composite data element. Optional.
+- `x-openedi-situational` An array of items that represent all situational rules in the segment/composite data element. Optional.
 
 The format of each array item must be:
 - To mark "Not Used" data elements `{condition designator}{start position}[other positions]` 
@@ -188,7 +188,7 @@ OpenEDI fits multiple B2B and Healthcare formats and thus needs to cater for the
 
 These additional types of grouping are defined as Schema objects with the following extension property:
 
-- `x-edination-group-type` which can take the following values:
+- `x-openedi-group-type` which can take the following values:
   - `anyOf` for segments or loops that can appear in the same position, in any order
   - `oneOf` for segments or loops that can appear in the same position; however, only one of them must be present
   - `seqOf` for segments that can appear in order, however, can't be represented as EDI Loops because the first segment is optional
@@ -199,7 +199,7 @@ These additional types of grouping are defined as Schema objects with the follow
 ### EDI Sequences
 In X12, service line numbers must be sequential, e.g., the values in the first data element in all LX segments in a repeating loop must be sequential. This is defined on loop level with the following extension property:
 
-- `x-edination-loop-seq` To denote the segment within a repeating loop, that needs to be checked for sequential numbers, such as LX. The value is the position of the data element within the segment. Optional.
+- `x-openedi-loop-seq` To denote the segment within a repeating loop, that needs to be checked for sequential numbers, such as LX. The value is the position of the data element within the segment. Optional.
 
 ![Example of EDI sequence](https://support.edifabric.com/hc/article_attachments/4404421761169/edination-loop-seq.png)  
 *Example of EDI sequence in loop 2400*
@@ -218,9 +218,9 @@ Each EDI message, or transaction set, is identified by the following three value
 To convert EDI Message to OpenEDI do:
 1. Represent it as a Schema object.
 2. Use the following extension properties:
-   - `x-edination-message-standard` (Required)
-   - `x-edination-message-version` (Optional when no other transaction sets with the same ID are used in the same definition, otherwise it is mandatory)
-   - `x-edination-message-id` (Required)
+   - `x-openedi-message-standard` (Required)
+   - `x-openedi-message-version` (Optional when no other transaction sets with the same ID are used in the same definition, otherwise it is mandatory)
+   - `x-openedi-message-id` (Required)
 
 The structure of each EDI Message is usually depicted in their implementation guidelines with schemas more or less similar to the one below:  
 ![Example of EDI guideline](https://support.edifabric.com/hc/article_attachments/360019346697/edi-guide.png)  
@@ -247,12 +247,12 @@ When the guideline shows two or more loops/segments in the same position as the 
 ![Example of EDI items in the same position](https://support.edifabric.com/hc/article_attachments/360019419778/edi-all.png)  
 *Example of EDI items in the same position*
 
-This new Schema object must be marked with the `x-edination-group-type` extension property.
+This new Schema object must be marked with the `x-openedi-group-type` extension property.
 
 ![Example of EDI grouping for items in the same position](https://support.edifabric.com/hc/article_attachments/4412316766737/edi-same-position.png)  
 *Example of EDI grouping for items in the same position*
 
-[List of available values for x-edination-group-type](https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#additional-grouping-of-edi-loops-or-edi-segments)
+[List of available values for x-openedi-group-type](https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#additional-grouping-of-edi-loops-or-edi-segments)
 
 Both the "same position container" and any of the items contained in it can be repeatable.
 
@@ -280,11 +280,11 @@ All repeatable items are defined using OpenAPI **array** object where the item's
 
 ### Convert EDI Loop to OpenEDI
 
-EDI Loops are represented as Schema objects and are marked with the `x-edination-loop-id` extension property, to set the Loop ID (when no Loop ID exists, use the ID of the trigger segment). All available concepts to convert EDI Message to OpenEDI are also applicable for EDI Loop.
+EDI Loops are represented as Schema objects and are marked with the `x-openedi-loop-id` extension property, to set the Loop ID (when no Loop ID exists, use the ID of the trigger segment). All available concepts to convert EDI Message to OpenEDI are also applicable for EDI Loop.
 
 ### Convert EDI Segment to OpenEDI
 
-EDI Segments are represented as Schema objects and are marked with the `x-edination-segment-id` extension property, to set the Segment ID.
+EDI Segments are represented as Schema objects and are marked with the `x-openedi-segment-id` extension property, to set the Segment ID.
 The structure of each segment/composite data element is usually depicted in their implementation guidelines with schemas more or less similar to the one below:
 
 ![Example of EDI guideline for segments](https://support.edifabric.com/hc/article_attachments/360019433298/edi-guide-segment.png)  
@@ -321,10 +321,10 @@ Use OpenAPI **description** attribute to pass in additional comments at each lev
 
 ### Convert EDI Composite Data Element to OpenEDI
 
-EDI Composite Data Elements are represented as Schema objects and are marked with the `x-edination-composite-id` extension property, to set the Composite Data Element ID. All available concepts to convert EDI Segment to OpenEDI are also applicable for EDI Composite Data Element.
+EDI Composite Data Elements are represented as Schema objects and are marked with the `x-openedi-composite-id` extension property, to set the Composite Data Element ID. All available concepts to convert EDI Segment to OpenEDI are also applicable for EDI Composite Data Element.
 
 ### Convert EDI Data Element to OpenEDI
-EDI Data Elements are represented as properties of their parent Schema object (segment or composite data element), and are marked with the `x-edination-element-id` extension property.
+EDI Data Elements are represented as properties of their parent Schema object (segment or composite data element), and are marked with the `x-openedi-element-id` extension property.
 The structure of each data element is usually depicted in their implementation guidelines with schemas more or less similar to the one below:
 
 ![Example of EDI guideline for data elements](https://support.edifabric.com/hc/article_attachments/360019361717/edi-guide-element.png)  
