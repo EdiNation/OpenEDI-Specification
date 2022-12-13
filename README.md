@@ -107,7 +107,7 @@ EDI messages represent the different types of B2B, Healthcare, or other business
 - `x-openedi-message-id` The message ID. Required.
 - `x-openedi-message-version` The EDI edition and release. Only required if multiple messages with the same message ID are included in the same definition to avoid duplicates.
 
-![Example of EDI message definition for message 837P standard X12 and version 005010X222A1](https://support.edifabric.com/hc/article_attachments/360019345437/openapi-edi-message-id.png)  
+![Example of EDI message definition for message 837P standard X12 and version 005010X222A1](https://support.edifabric.com/hc/article_attachments/8234531134493/openapi-edi-message-id.png)  
 *Example of EDI message definition for message 837P standard X12 and version 005010X222A1*
 
 ### EDI Loop (EDI Group)
