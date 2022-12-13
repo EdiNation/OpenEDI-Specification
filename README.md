@@ -115,7 +115,7 @@ EDI Loops represent a block of EDI Segments which allows the whole block to repe
 
 - `x-openedi-loop-id` The loop ID. Required.
 
-![Example of EDI loop](https://support.edifabric.com/hc/article_attachments/360019345477/openapi-edi-loop-id.png)  
+![Example of EDI loop](https://support.edifabric.com/hc/article_attachments/8234704895261/openapi-edi-loop-id.png)  
 *Example of EDI loop 2100B*
 
 ### EDI Segment
