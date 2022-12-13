@@ -1,7 +1,7 @@
 # OpenEDI-Specification
 
 ### Version 2.0.0   
-This document is licensed under [The Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.html).
+This document is licensed under The MIT License.
 
 ## Introduction   
 The OpenEDI Specification defines a standard, language-agnostic, and format-agnostic interface to all EDI and HL7 messaging standards, allowing them to be used with HTTP APIs by both humans and computers.   
