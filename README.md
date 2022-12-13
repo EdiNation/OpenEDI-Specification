@@ -139,7 +139,7 @@ EDI Data Elements are the actual units of data and can appear in a specific posi
 
 - `x-openedi-element-id` The data element ID. Required.
 
-![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/360019345637/openapi-edi-element-id.png)  
+![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/8235873636125/openapi-edi-element-id.png)  
 *Example of EDI data element ReferenceIdentificationQualifier_01*
 
 ### EDI Syntax Rules
