@@ -75,7 +75,7 @@ The only required OpenAPI objects are Component and Schema. All other top-level 
 ### Resolved or unresolved
 OpenEDI supports resolved OpenAPI schemas. All objects that contain one or more other objects must be defined using references to those objects using the Reference object.
 
-![OpenEDI example 837P](https://support.edifabric.com/hc/article_attachments/360019345057/openapi-edi-format.png)
+![OpenEDI example 837P](https://support.edifabric.com/hc/article_attachments/8234233195293/openapi-edi-format.png)
 
 ### Case sensitivity
 All values in the custom extensions are case sensitive and must be in upper-case.
