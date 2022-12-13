@@ -123,7 +123,7 @@ EDI Segments represent units of data known as data elements. Segments are define
 
 - `x-openedi-segment-id` The segment ID. Required.
 
-![Example of EDI segment](https://support.edifabric.com/hc/article_attachments/360019345497/openapi-edi-segment-id.png)  
+![Example of EDI segment](https://support.edifabric.com/hc/article_attachments/8235677814557/openapi-edi-segment-id.png)  
 *Example of EDI segment PRV*
 
 ### EDI Composite Data Element
