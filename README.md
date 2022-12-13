@@ -131,7 +131,7 @@ EDI Composite Data Elements are blocks of data elements that allow the whole blo
 
 - `x-openedi-composite-id` The composite data element ID. Required.
 
-![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/360019345517/openapi-edi-composite-id.png)  
+![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/8235790477085/openapi-edi-composite-id.png)  
 *Example of EDI composite data element C040*
 
 ### EDI Data Element
