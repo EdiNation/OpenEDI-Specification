@@ -51,7 +51,7 @@ OpenAPI input and output types are defined by the [Schema Object](http://spec.op
 
 We combined the two, and now every EDI implementation guideline, regardless of its origin or format, can easily be transposed into an OpenAPI Schema Object. 
 
-[Interactive example for X12 5010 837P](https://app.swaggerhub.com/apis/EdiNation/edi-nation-837P-example/2)
+[Interactive example for X12 5010 837P](https://edination.com/edi-formats.html?model=EdiNation.X12.HIPAA.005010&message=837P)
 
 ### OpenEDI and SEF
 The Standard Exchange Format is an open standard text format developed by the Foresight Corporation (now part of Tibco). Its purpose is to provide a machine-readable specification for EDI documents. 
