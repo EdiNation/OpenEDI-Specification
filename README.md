@@ -237,7 +237,7 @@ All EDI items, such as messages, segments, and loops, are represented as [OpenAP
 
 The position of the segments, loops, and data elements is inferred from the order in the schema definition. The top item (ST) is in position 0, the next item (BHT) is in position 1, etc.  
 
-![Example of EDI position](https://support.edifabric.com/hc/article_attachments/360019346737/edi-position.png)  
+![Example of EDI position](https://support.edifabric.com/hc/article_attachments/8252562067485/edi-position.png)  
 *Example of EDI position*
 
 - **Multiple segments/loops in the same position** 
