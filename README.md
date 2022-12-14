@@ -305,7 +305,7 @@ All non-repeatable EDI items are defined as:
 
 2. OpenAPI Reference object for composite types:
 
-![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/8253445294493/edi-composite-segment.png)  
+![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/8253445294493/edination-composite-segment.png)  
 *Example of EDI composite data element*
 
 - **Repetitions**
