@@ -244,19 +244,19 @@ The position of the segments, loops, and data elements is inferred from the orde
 
 When the guideline shows two or more loops/segments in the same position as the two NM1 Loops above in position 0200, a new Schema object must be created to contain all the items in the same position.
 
-![Example of EDI items in the same position](https://support.edifabric.com/hc/article_attachments/360019419778/edi-all.png)  
+![Example of EDI items in the same position](https://support.edifabric.com/hc/article_attachments/8252627135005/edi-all.png)  
 *Example of EDI items in the same position*
 
 This new Schema object must be marked with the `x-openedi-group-type` extension property.
 
-![Example of EDI grouping for items in the same position](https://support.edifabric.com/hc/article_attachments/4412316766737/edi-same-position.png)  
+![Example of EDI grouping for items in the same position](https://support.edifabric.com/hc/article_attachments/8252668519197/edi-same-position.png)  
 *Example of EDI grouping for items in the same position*
 
 [List of available values for x-openedi-group-type](https://github.com/EdiNation/OpenEDI-Specification/blob/main/README.md#additional-grouping-of-edi-loops-or-edi-segments)
 
 Both the "same position container" and any of the items contained in it can be repeatable.
 
-![Example of repeatable EDI items in the same position](https://support.edifabric.com/hc/article_attachments/360019419958/edi-repeat.png)  
+![Example of repeatable EDI items in the same position](https://support.edifabric.com/hc/article_attachments/8252757688093/edi-repeat.png)  
 *Example of repeatable EDI items in the same position*
 
 - **Usage**
