@@ -263,19 +263,19 @@ Both the "same position container" and any of the items contained in it can be r
 
 Bu default, all Schema objects are optional. To mark a segment/loop as mandatory, use OpenAPI `required` attribute. 
 
-![Example of EDI usage](https://support.edifabric.com/hc/article_attachments/360019347097/edi-usage.png)  
+![Example of EDI usage](https://support.edifabric.com/hc/article_attachments/8252858881181/edi-usage.png)  
 *Example of EDI usage*
 
 - **Repetitions**
 
 All non-repeatable items are defined as referenced properties, using the `$ref` keyword. 
 
-![Example of non-repeatable EDI items](https://support.edifabric.com/hc/article_attachments/360019347137/edi-repetitions.png)  
+![Example of non-repeatable EDI items](https://support.edifabric.com/hc/article_attachments/8252870699933/edi-repetitions.png)  
 *Example of non-repeatable EDI items*
 
 All repeatable items are defined using OpenAPI **array** object where the item's type is a reference to the repeatable item. Use OpenAPI `minItems` and `maxItems` attributes to define the repetitions range.
 
-![Example of repeatable EDI items](https://support.edifabric.com/hc/article_attachments/360019347217/edi-min-max.png)  
+![Example of repeatable EDI items](https://support.edifabric.com/hc/article_attachments/8252927717277/edi-min-max.png)  
 *Example of repeatable EDI items*
 
 ### Convert EDI Loop to OpenEDI
