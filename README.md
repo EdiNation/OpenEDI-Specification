@@ -193,7 +193,7 @@ These additional types of grouping are defined as Schema objects with the follow
   - `oneOf` for segments or loops that can appear in the same position; however, only one of them must be present
   - `seqOf` for segments that can appear in order, however, can't be represented as EDI Loops because the first segment is optional
 
-![Example of EDI segments in the same position](https://support.edifabric.com/hc/article_attachments/4404421585169/edination-all.png)  
+![Example of EDI segments in the same position](https://support.edifabric.com/hc/article_attachments/8252297119645/edination-all.png)  
 *Example of EDI segments in the same position*
 
 ### EDI Sequences
