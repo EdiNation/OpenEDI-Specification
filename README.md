@@ -300,12 +300,12 @@ All non-repeatable EDI items are defined as:
 
 1. OpenAPI Schema object property of type **string** for simple data elements: 
 
-![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/360019433598/edi-repetitions-segment.png)  
+![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/8253158938269/edi-repetitions-segment.png)  
 *Example of EDI data element*
 
 2. OpenAPI Reference object for composite types:
 
-![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/360019360357/edi-composite-segment.png)  
+![Example of EDI composite data element](https://support.edifabric.com/hc/article_attachments/8253172294045/edi-composite-segment.png)  
 *Example of EDI composite data element*
 
 - **Repetitions**
