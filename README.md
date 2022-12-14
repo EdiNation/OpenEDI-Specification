@@ -175,7 +175,7 @@ where:
    - `E` Conditional Exclusion. When the element in the second position is equal to one of the specified codes, then the first element must be null.
    - `N` Not used. When a "Not Used" data element's value is not null, it is marked as a validation error.
 
-![Example of EDI situational rules](https://support.edifabric.com/hc/article_attachments/4404421186577/edination-situational.png)  
+![Example of EDI situational rules](https://support.edifabric.com/hc/article_attachments/8252235333661/edination-situational.png)  
 *Example of EDI situational rules*
 
 ### Additional grouping of EDI Loops or EDI Segments
