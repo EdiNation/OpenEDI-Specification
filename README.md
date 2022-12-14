@@ -348,19 +348,19 @@ The following concepts must be used to convert the depicted structure above into
     - **EDIFACT_A** - EDIFACT alphabetic
     - **EDIFACT_N** - EDIFACT numeric
 
-![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/360019361777/edi-element-type.png)  
+![Example of EDI data element](https://support.edifabric.com/hc/article_attachments/8254210385053/edi-element-type.png)  
 *Example of EDI data element*
 
 - **EDI Code properties** - when the data type represents the list of values allowed for the data element.
 
 EDI Codes are represented as OpenAPI **enum** objects of type **string**. Data elements with EDI Code types are represented as a property of type **string** with a **Reference** object to the underlying EDI Code type, wrapped up in OpenAPI `allOf`:
 
-![Example of EDI codes](https://support.edifabric.com/hc/article_attachments/360019361817/edi-element-code.png)  
+![Example of EDI codes](https://support.edifabric.com/hc/article_attachments/8254254230557/edi-element-code.png)  
 *Example of EDI codes*
 
 - **Minimum/maximum length**
 
 To set the minimum and/or the maximum length of the data element value use OpenAPI `minLength` and `maxLength` attributes: 
 
-![Example of EDI data element min and max length](https://support.edifabric.com/hc/article_attachments/360019435038/edi-min-max-element.png)  
+![Example of EDI data element min and max length](https://support.edifabric.com/hc/article_attachments/8254309791901/edi-min-max-element.png)  
 *Example of EDI data element min and max length*
