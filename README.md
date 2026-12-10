@@ -1,6 +1,6 @@
 # OpenEDI Specification
 
-**Version 3.0.0** | Last updated 2026-12-09 | Licensed under the [MIT License](LICENSE)
+**Version 3.0.0** | Last updated 2026-12-10 | Licensed under the [MIT License](LICENSE)
 
 The same guide is published at [edifabric.com/docs/getting-started/openedi-format.html](https://www.edifabric.com/docs/getting-started/openedi-format.html).
 
@@ -16,6 +16,7 @@ This document teaches the format from the ground up, one item at a time, each wi
 - [A first OpenEDI file](#a-first-openedi-file)
 - [The OpenAPI document](#the-openapi-document)
   - [References between schemas](#references-between-schemas)
+  - [What each item can contain](#what-each-item-can-contain)
   - [Schema and property names](#schema-and-property-names)
   - [Several transactions in one file](#several-transactions-in-one-file)
   - [Case sensitivity](#case-sensitivity)
@@ -239,6 +240,21 @@ A schema never contains another schema inline. A transaction refers to its segme
 
 That lets one schema be used in many places. The N1 segment of the 850 is used by the N1 loop in the heading and by the N1 loop of each line item, and it is written once.
 
+### What each item can contain
+
+Each kind of item can refer only to certain others:
+
+| Item | Can contain |
+|---|---|
+| The transaction | Loops, groups and segments |
+| A loop | Segments, loops and groups, starting with a segment |
+| A group | Either loops or segments, but not both, and no groups |
+| A segment | Composite and simple data elements |
+| A composite data element | Simple data elements |
+| A simple data element | Nothing |
+
+HL7 and NCPDP have two exceptions, which come from their standards: a composite can contain composites, as an HL7 component has sub-components, and in HL7 a group can contain loops, segments and groups together. The EDI Spec Builder checks these as you edit.
+
 ### Schema and property names
 
 The names are yours to choose. The schema names, such as `TS850` or `Loop_N1_850`, only connect a `$ref` to its schema. The property names, such as `BEG`, `N1Loop` and `PurchaseOrderNumber_03`, are the names the JSON of a transaction has when ediFabric Native or Cloud parse EDI into JSON, and the names of the C# properties ediFabric .NET generates. What makes a schema a transaction, a loop or a segment is its extension, not its name.
@@ -419,6 +435,8 @@ The group type says how its items can appear:
 | `oneOf` | Only one of the items can appear. |
 | `seqOf` | The items appear in the order of the properties, as a sequence that repeats together. |
 
+A group contains either loops or segments, never both, and never another group. HL7 is the exception: its groups can contain loops, segments and groups together.
+
 A group is required, optional or repeating like any other item: list it in `required`, or make it an array. Paths in rules can leave groups out, so `Loop1000A` finds the loop inside the group.
 
 ## Segments
@@ -519,7 +537,7 @@ A segment refers to a composite with `$ref`, at its position among the segment's
 }
 ```
 
-Position, usage and repeats work inside a composite as in a segment, and so do the syntax and situational notes below.
+A composite contains only simple data elements. In HL7 and NCPDP a composite can also contain composites, such as the sub-components of an HL7 component. Position, usage and repeats work inside a composite as in a segment, and so do the syntax and situational notes below.
 
 ## Data elements
 
@@ -841,6 +859,7 @@ You rarely need to write an OpenEDI file from nothing. Start from one of these:
 
 ## Changes from version 2.0.0
 
+- **What each item can contain.** The items each kind can contain are defined: a group contains either loops or segments, not both, and a composite contains only simple data elements, with the HL7 and NCPDP exceptions. See [What each item can contain](#what-each-item-can-contain).
 - **Rules.** `x-openedi-rules` on the transaction: balancing, situational, code and value rules with paths and expressions, and the built-in HIPAA balancing rules. See [Rules](#rules).
 - **Custom JSON properties.** `x-openedi-custom` adds computed or application properties to the JSON of a transaction. See [Custom JSON properties](#custom-json-properties).
 - **Telling segments apart.** `x-openedi-segment-codes` names the code lists that identify a segment, instead of leaving them to be worked out from where it is. See [Telling segments apart](#telling-segments-apart).
